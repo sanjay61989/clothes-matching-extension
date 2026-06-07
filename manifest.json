@@ -1,0 +1,24 @@
+{
+   "manifest_version": 3,
+   "name": "Myntra Size Helper",
+   "version": "1.0",
+   "description": "Recommend Myntra clothing sizes based on body measurements",
+   "permissions": ["storage"],
+   "action": {
+      "default_popup": "popup.html"
+   },
+   "content_scripts": [
+      {
+         "matches": ["https://www.myntra.com/*", "https://myntra.com/*"],
+         "js": [
+            "lib/constants.js",
+            "lib/logger.js",
+            "lib/measurements.js",
+            "content/myntra-page.js",
+            "content/recommendation.js",
+            "content/myntra.js"
+         ],
+         "run_at": "document_idle"
+      }
+   ]
+}
